@@ -1,0 +1,5 @@
+Category,Limit,Conditions
+Taxi,INR 800,Per trip; receipt required
+Hotel,INR 4500,Per night; receipt required
+Meals,INR 1000,Per day; itemized receipt required
+Parking,INR 300,Per day; receipt required

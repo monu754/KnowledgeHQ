@@ -1,0 +1,7 @@
+NORTHSTAR SYSTEMS — FICTIONAL DEMONSTRATION COMPANY
+Expense Reimbursement | Finance policy | Version 1.0
+
+Submission: Submit an expense claim within 30 calendar days of the transaction, with a receipt and business justification.
+Approval: Individual expenses above INR 5,000 require manager pre-approval. Finance reviews approved claims for completeness.
+Reimbursement: Approved, complete claims are processed in the next monthly payroll cycle.
+Travel: Economy-class transport is the default. Upgrades require written approval from Finance before booking.

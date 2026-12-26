@@ -1,0 +1,7 @@
+NORTHSTAR SYSTEMS — FICTIONAL DEMONSTRATION COMPANY
+Information Security | Internal policy | Version 1.0
+
+Account security: Employees must enable multi-factor authentication on corporate accounts and never share passwords.
+Incident reporting: Report suspected security incidents to the IT security team promptly, within one hour of discovery when possible.
+Document handling: Confidential files must be stored in approved corporate storage. Do not upload restricted client data to unapproved external services.
+Access requests: Managers approve access requests based on job requirements. Access is removed when an employee leaves the organization.

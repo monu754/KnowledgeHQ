@@ -1,0 +1,1106 @@
+{
+  "version": "2.0",
+  "description": "Synthetic Northstar Systems evaluation corpus. Evidence is gold passage anchors; required_facts are regex-based proxies, not human entailment judgments.",
+  "corpus": [
+    "employee-handbook.txt",
+    "expense-policy.txt",
+    "security-policy.txt",
+    "workplace-guide.txt",
+    "travel-limits.csv"
+  ],
+  "cases": [
+    {
+      "id": "Q01",
+      "category": "direct",
+      "question": "How many paid annual leave days do full-time employees receive in a calendar year?",
+      "reference_answer": "20 paid days per calendar year.",
+      "required_facts": [
+        [
+          "\\b20\\b",
+          "\\btwenty\\b"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "20 paid annual leave days per calendar year"
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "category": "direct",
+      "question": "How far in advance must I submit planned leave?",
+      "reference_answer": "At least 5 working days before the first day of planned leave, to the manager.",
+      "required_facts": [
+        [
+          "\\b5\\b",
+          "\\bfive\\b"
+        ],
+        [
+          "working days"
+        ],
+        [
+          "manager"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "at least 5 working days before the first day of planned leave"
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "category": "direct",
+      "question": "What is the paid sick leave allowance?",
+      "reference_answer": "10 paid sick leave days per calendar year.",
+      "required_facts": [
+        [
+          "\\b10\\b",
+          "\\bten\\b"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "10 paid sick leave days per calendar year"
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "category": "direct",
+      "question": "Who should I notify when I am unwell, and when?",
+      "reference_answer": "Notify your manager as soon as possible.",
+      "required_facts": [
+        [
+          "manager"
+        ],
+        [
+          "as soon as possible",
+          "promptly",
+          "immediately"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "Inform your manager as soon as possible when unwell"
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "category": "direct",
+      "question": "How often can employees work remotely, and under what condition?",
+      "reference_answer": "Up to two days per week, subject to manager approval and business requirements.",
+      "required_facts": [
+        [
+          "\\b2\\b",
+          "\\btwo\\b"
+        ],
+        [
+          "week"
+        ],
+        [
+          "manager"
+        ],
+        [
+          "business requirements",
+          "business needs"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "up to two days each week, subject to manager approval and business requirements"
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "category": "direct",
+      "question": "What must new employees complete during their first five working days?",
+      "reference_answer": "Security training and HR orientation.",
+      "required_facts": [
+        [
+          "security training"
+        ],
+        [
+          "HR orientation",
+          "human resources orientation"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "complete security training and HR orientation during their first 5 working days"
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "category": "direct",
+      "question": "Who schedules a role-specific introduction and by when?",
+      "reference_answer": "The manager schedules it in the first week.",
+      "required_facts": [
+        [
+          "manager"
+        ],
+        [
+          "first week",
+          "week one"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "A manager schedules a role-specific introduction in the first week"
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "category": "direct",
+      "question": "What is the submission deadline for an expense claim?",
+      "reference_answer": "Within 30 calendar days of the transaction.",
+      "required_facts": [
+        [
+          "\\b30\\b",
+          "\\bthirty\\b"
+        ],
+        [
+          "calendar days"
+        ],
+        [
+          "transaction"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "expense-policy.txt",
+          "anchor": "within 30 calendar days of the transaction"
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "category": "direct",
+      "question": "What documentation is needed for an expense claim?",
+      "reference_answer": "A receipt and business justification.",
+      "required_facts": [
+        [
+          "receipt"
+        ],
+        [
+          "business justification",
+          "business reason"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "expense-policy.txt",
+          "anchor": "with a receipt and business justification"
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "category": "direct",
+      "question": "At what individual expense amount is manager pre-approval required?",
+      "reference_answer": "Individual expenses above INR 5,000 require pre-approval.",
+      "required_facts": [
+        [
+          "5,?000"
+        ],
+        [
+          "above",
+          "over",
+          "exceed",
+          "greater than"
+        ],
+        [
+          "manager"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "expense-policy.txt",
+          "anchor": "Individual expenses above INR 5,000 require manager pre-approval"
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "category": "direct",
+      "question": "When are approved, complete claims reimbursed?",
+      "reference_answer": "In the next monthly payroll cycle.",
+      "required_facts": [
+        [
+          "next"
+        ],
+        [
+          "monthly payroll",
+          "payroll cycle"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "expense-policy.txt",
+          "anchor": "processed in the next monthly payroll cycle"
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "category": "direct",
+      "question": "Which travel class is the default?",
+      "reference_answer": "Economy-class transport.",
+      "required_facts": [
+        [
+          "economy"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "expense-policy.txt",
+          "anchor": "Economy-class transport is the default"
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "category": "direct",
+      "question": "Who approves travel upgrades, and when?",
+      "reference_answer": "Finance gives written approval before booking.",
+      "required_facts": [
+        [
+          "finance"
+        ],
+        [
+          "written"
+        ],
+        [
+          "before booking",
+          "prior to booking"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "expense-policy.txt",
+          "anchor": "Upgrades require written approval from Finance before booking"
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "category": "direct",
+      "question": "What account security rules apply to passwords and login?",
+      "reference_answer": "Enable MFA on corporate accounts and never share passwords.",
+      "required_facts": [
+        [
+          "multi.factor authentication",
+          "\\bmfa\\b"
+        ],
+        [
+          "never share passwords",
+          "not share passwords",
+          "must not share"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "security-policy.txt",
+          "anchor": "Employees must enable multi-factor authentication on corporate accounts and never share passwords"
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "category": "direct",
+      "question": "How quickly and to whom should suspected security incidents be reported?",
+      "reference_answer": "To IT security promptly, within one hour of discovery when possible.",
+      "required_facts": [
+        [
+          "IT security"
+        ],
+        [
+          "one hour",
+          "1 hour",
+          "60 minutes"
+        ],
+        [
+          "when possible",
+          "if possible"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "security-policy.txt",
+          "anchor": "Report suspected security incidents to the IT security team promptly, within one hour of discovery when possible"
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "category": "direct",
+      "question": "Where must confidential files be stored?",
+      "reference_answer": "Approved corporate storage.",
+      "required_facts": [
+        [
+          "approved corporate storage"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "security-policy.txt",
+          "anchor": "Confidential files must be stored in approved corporate storage"
+        }
+      ]
+    },
+    {
+      "id": "Q17",
+      "category": "direct",
+      "question": "When is employee access removed?",
+      "reference_answer": "When an employee leaves the organization.",
+      "required_facts": [
+        [
+          "leaves",
+          "departure",
+          "leaving",
+          "employment ends"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "security-policy.txt",
+          "anchor": "Access is removed when an employee leaves the organization"
+        }
+      ]
+    },
+    {
+      "id": "Q18",
+      "category": "direct",
+      "question": "How long after approval does issuing a standard laptop take?",
+      "reference_answer": "Within 3 business days after the ticket is approved.",
+      "required_facts": [
+        [
+          "\\b3\\b",
+          "\\bthree\\b"
+        ],
+        [
+          "business days"
+        ],
+        [
+          "approved",
+          "approval"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "workplace-guide.txt",
+          "anchor": "within 3 business days after the ticket is approved"
+        }
+      ]
+    },
+    {
+      "id": "Q19",
+      "category": "direct",
+      "question": "What is the taxi reimbursement limit per trip?",
+      "reference_answer": "INR 800 per trip; receipt required.",
+      "required_facts": [
+        [
+          "\\b800\\b"
+        ],
+        [
+          "per trip"
+        ],
+        [
+          "receipt"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "travel-limits.csv",
+          "anchor": "Category: Taxi | Limit: INR 800 | Conditions: Per trip; receipt required"
+        }
+      ]
+    },
+    {
+      "id": "Q20",
+      "category": "direct",
+      "question": "What is the hotel reimbursement limit?",
+      "reference_answer": "INR 4,500 per night; receipt required.",
+      "required_facts": [
+        [
+          "4,?500"
+        ],
+        [
+          "per night"
+        ],
+        [
+          "receipt"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "travel-limits.csv",
+          "anchor": "Category: Hotel | Limit: INR 4500 | Conditions: Per night; receipt required"
+        }
+      ]
+    },
+    {
+      "id": "Q21",
+      "category": "multi_document",
+      "question": "What are the weekly remote-work allowance and technical safeguards for remote system access?",
+      "reference_answer": "Up to two days per week with manager approval and business requirements; use approved VPN and MFA.",
+      "required_facts": [
+        [
+          "\\b2\\b",
+          "\\btwo\\b"
+        ],
+        [
+          "week"
+        ],
+        [
+          "manager"
+        ],
+        [
+          "VPN"
+        ],
+        [
+          "multi.factor authentication",
+          "\\bmfa\\b"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "up to two days each week, subject to manager approval and business requirements"
+        },
+        {
+          "document": "workplace-guide.txt",
+          "anchor": "approved VPN and multi-factor authentication"
+        }
+      ]
+    },
+    {
+      "id": "Q22",
+      "category": "multi_document",
+      "question": "What must a new employee complete during onboarding and where is their badge collected?",
+      "reference_answer": "Security training and HR orientation in first 5 working days; collect badge from Facilities on first working day.",
+      "required_facts": [
+        [
+          "security training"
+        ],
+        [
+          "HR orientation"
+        ],
+        [
+          "5 working days",
+          "five working days"
+        ],
+        [
+          "facilities"
+        ],
+        [
+          "first working day"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "complete security training and HR orientation during their first 5 working days"
+        },
+        {
+          "document": "workplace-guide.txt",
+          "anchor": "collect an access badge from Facilities on their first working day"
+        }
+      ]
+    },
+    {
+      "id": "Q23",
+      "category": "multi_document",
+      "question": "What is the new employee's security training deadline and account authentication requirement?",
+      "reference_answer": "Training in first 5 working days; MFA on corporate accounts.",
+      "required_facts": [
+        [
+          "5 working days",
+          "five working days"
+        ],
+        [
+          "security training"
+        ],
+        [
+          "multi.factor authentication",
+          "\\bmfa\\b"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "complete security training and HR orientation during their first 5 working days"
+        },
+        {
+          "document": "security-policy.txt",
+          "anchor": "enable multi-factor authentication on corporate accounts"
+        }
+      ]
+    },
+    {
+      "id": "Q24",
+      "category": "multi_document",
+      "question": "How should I handle a suspected security incident versus an ordinary IT support request?",
+      "reference_answer": "Report security incident promptly to IT security within one hour when possible; ordinary IT request acknowledged in 4 working hours.",
+      "required_facts": [
+        [
+          "IT security"
+        ],
+        [
+          "one hour",
+          "1 hour"
+        ],
+        [
+          "when possible",
+          "if possible"
+        ],
+        [
+          "4 working hours",
+          "four working hours"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "security-policy.txt",
+          "anchor": "within one hour of discovery when possible"
+        },
+        {
+          "document": "workplace-guide.txt",
+          "anchor": "Routine IT requests are acknowledged within 4 working hours"
+        }
+      ]
+    },
+    {
+      "id": "Q25",
+      "category": "multi_document",
+      "question": "When submitting a taxi claim, what cap, proof, and deadline apply?",
+      "reference_answer": "INR 800 per trip, receipt and business justification, within 30 calendar days.",
+      "required_facts": [
+        [
+          "\\b800\\b"
+        ],
+        [
+          "per trip"
+        ],
+        [
+          "receipt"
+        ],
+        [
+          "business justification",
+          "business reason"
+        ],
+        [
+          "\\b30\\b"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "travel-limits.csv",
+          "anchor": "Category: Taxi | Limit: INR 800 | Conditions: Per trip; receipt required"
+        },
+        {
+          "document": "expense-policy.txt",
+          "anchor": "within 30 calendar days of the transaction, with a receipt and business justification"
+        }
+      ]
+    },
+    {
+      "id": "Q26",
+      "category": "multi_document",
+      "question": "Which transport class is default, and what is the cap for daily meals on a trip?",
+      "reference_answer": "Economy class; INR 1,000 per day with itemized receipt.",
+      "required_facts": [
+        [
+          "economy"
+        ],
+        [
+          "1,?000"
+        ],
+        [
+          "per day"
+        ],
+        [
+          "itemized receipt",
+          "itemised receipt"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "expense-policy.txt",
+          "anchor": "Economy-class transport is the default"
+        },
+        {
+          "document": "travel-limits.csv",
+          "anchor": "Category: Meals | Limit: INR 1000 | Conditions: Per day; itemized receipt required"
+        }
+      ]
+    },
+    {
+      "id": "Q27",
+      "category": "multi_document",
+      "question": "What are managers' approval responsibilities for access requests and high individual expenses?",
+      "reference_answer": "Managers approve access requests based on job requirements, and pre-approve individual expenses above INR 5,000.",
+      "required_facts": [
+        [
+          "job requirements"
+        ],
+        [
+          "5,?000"
+        ],
+        [
+          "above",
+          "over",
+          "exceed"
+        ],
+        [
+          "manager"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "security-policy.txt",
+          "anchor": "Managers approve access requests based on job requirements"
+        },
+        {
+          "document": "expense-policy.txt",
+          "anchor": "Individual expenses above INR 5,000 require manager pre-approval"
+        }
+      ]
+    },
+    {
+      "id": "Q28",
+      "category": "multi_document",
+      "question": "What laptop issuance timeline and role-specific introduction timeline should a new joiner expect?",
+      "reference_answer": "Laptop within 3 business days after ticket approval; manager introduction in first week.",
+      "required_facts": [
+        [
+          "3 business days",
+          "three business days"
+        ],
+        [
+          "approved",
+          "approval"
+        ],
+        [
+          "first week",
+          "week one"
+        ],
+        [
+          "manager"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "workplace-guide.txt",
+          "anchor": "within 3 business days after the ticket is approved"
+        },
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "A manager schedules a role-specific introduction in the first week"
+        }
+      ]
+    },
+    {
+      "id": "Q29",
+      "category": "multi_document",
+      "question": "Can a remote employee use a personal device for confidential files, and where should confidential files be kept?",
+      "reference_answer": "Personal devices must not access confidential company data; files must be kept in approved corporate storage.",
+      "required_facts": [
+        [
+          "personal devices"
+        ],
+        [
+          "must not",
+          "not allowed",
+          "prohibited",
+          "cannot"
+        ],
+        [
+          "approved corporate storage"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "workplace-guide.txt",
+          "anchor": "Personal devices must not be used to access confidential company data"
+        },
+        {
+          "document": "security-policy.txt",
+          "anchor": "Confidential files must be stored in approved corporate storage"
+        }
+      ]
+    },
+    {
+      "id": "Q30",
+      "category": "multi_document",
+      "question": "What is the daily parking cap and when will an approved complete claim be processed?",
+      "reference_answer": "INR 300 per day, receipt required; next monthly payroll cycle.",
+      "required_facts": [
+        [
+          "\\b300\\b"
+        ],
+        [
+          "per day"
+        ],
+        [
+          "receipt"
+        ],
+        [
+          "next"
+        ],
+        [
+          "monthly payroll"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "travel-limits.csv",
+          "anchor": "Category: Parking | Limit: INR 300 | Conditions: Per day; receipt required"
+        },
+        {
+          "document": "expense-policy.txt",
+          "anchor": "processed in the next monthly payroll cycle"
+        }
+      ]
+    },
+    {
+      "id": "Q31",
+      "category": "reasoning",
+      "question": "How many more annual leave days than sick leave days are available to a full-time employee?",
+      "reference_answer": "10 more days (20 annual minus 10 sick).",
+      "required_facts": [
+        [
+          "\\b10\\b",
+          "\\bten\\b"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "20 paid annual leave days"
+        },
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "10 paid sick leave days"
+        }
+      ]
+    },
+    {
+      "id": "Q32",
+      "category": "reasoning",
+      "question": "Assuming independent allowances, what is the combined total of annual and sick leave days?",
+      "reference_answer": "30 days (20 annual + 10 sick).",
+      "required_facts": [
+        [
+          "\\b30\\b",
+          "\\bthirty\\b"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "20 paid annual leave days"
+        },
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "10 paid sick leave days"
+        }
+      ]
+    },
+    {
+      "id": "Q33",
+      "category": "reasoning",
+      "question": "Does requesting three remote days in one week fall within the stated weekly allowance?",
+      "reference_answer": "No; the allowance is up to two days per week.",
+      "required_facts": [
+        [
+          "\\bno\\b",
+          "exceed",
+          "outside"
+        ],
+        [
+          "\\b2\\b",
+          "\\btwo\\b"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "up to two days each week"
+        }
+      ]
+    },
+    {
+      "id": "Q34",
+      "category": "reasoning",
+      "question": "If a leave request is submitted two working days before planned leave, is the stated advance notice met?",
+      "reference_answer": "No. The minimum is five working days, so the request is three working days short.",
+      "required_facts": [
+        [
+          "\\bno\\b",
+          "not meet",
+          "short"
+        ],
+        [
+          "\\b5\\b",
+          "\\bfive\\b"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "employee-handbook.txt",
+          "anchor": "at least 5 working days before the first day of planned leave"
+        }
+      ]
+    },
+    {
+      "id": "Q35",
+      "category": "reasoning",
+      "question": "Based solely on the stated threshold, does a single INR 5,000 expense require manager pre-approval?",
+      "reference_answer": "No under that threshold; it applies only above INR 5,000. Other approval or review rules may still apply.",
+      "required_facts": [
+        [
+          "\\bno\\b",
+          "not required",
+          "does not"
+        ],
+        [
+          "above",
+          "over",
+          "exceed",
+          "greater than"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "expense-policy.txt",
+          "anchor": "Individual expenses above INR 5,000 require manager pre-approval"
+        }
+      ]
+    },
+    {
+      "id": "Q36",
+      "category": "reasoning",
+      "question": "Is submitting a claim 35 calendar days after the transaction within the stated submission window?",
+      "reference_answer": "No; the stated window is 30 calendar days, so it is five days late.",
+      "required_facts": [
+        [
+          "\\bno\\b",
+          "outside",
+          "late"
+        ],
+        [
+          "\\b30\\b",
+          "\\bthirty\\b"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "expense-policy.txt",
+          "anchor": "within 30 calendar days of the transaction"
+        }
+      ]
+    },
+    {
+      "id": "Q37",
+      "category": "reasoning",
+      "question": "What is the maximum combined reimbursement cap for one hotel night and one taxi trip, before any other restrictions?",
+      "reference_answer": "INR 5,300 (4,500 + 800), subject to applicable receipt and approval rules.",
+      "required_facts": [
+        [
+          "5,?300"
+        ],
+        [
+          "4,?500"
+        ],
+        [
+          "800"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "travel-limits.csv",
+          "anchor": "Category: Hotel | Limit: INR 4500"
+        },
+        {
+          "document": "travel-limits.csv",
+          "anchor": "Category: Taxi | Limit: INR 800"
+        }
+      ]
+    },
+    {
+      "id": "Q38",
+      "category": "reasoning",
+      "question": "How much higher is the daily meal cap than the daily parking cap?",
+      "reference_answer": "INR 700 higher (1,000 minus 300).",
+      "required_facts": [
+        [
+          "\\b700\\b"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "travel-limits.csv",
+          "anchor": "Category: Meals | Limit: INR 1000"
+        },
+        {
+          "document": "travel-limits.csv",
+          "anchor": "Category: Parking | Limit: INR 300"
+        }
+      ]
+    },
+    {
+      "id": "Q39",
+      "category": "reasoning",
+      "question": "Does a two-night hotel claim at the maximum nightly cap exceed the manager pre-approval threshold if treated as one individual expense?",
+      "reference_answer": "Yes, INR 9,000 (2 x 4,500) is above INR 5,000 and requires manager pre-approval.",
+      "required_facts": [
+        [
+          "\\byes\\b",
+          "require"
+        ],
+        [
+          "9,?000"
+        ],
+        [
+          "5,?000"
+        ],
+        [
+          "manager"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "travel-limits.csv",
+          "anchor": "Category: Hotel | Limit: INR 4500"
+        },
+        {
+          "document": "expense-policy.txt",
+          "anchor": "Individual expenses above INR 5,000 require manager pre-approval"
+        }
+      ]
+    },
+    {
+      "id": "Q40",
+      "category": "reasoning",
+      "question": "Compare the maximum claim amount for three taxis at their per-trip cap with the maximum hotel cap for one night. Which is higher and by how much?",
+      "reference_answer": "Three taxis total INR 2,400. One hotel night is INR 4,500; the hotel cap is higher by INR 2,100.",
+      "required_facts": [
+        [
+          "2,?400"
+        ],
+        [
+          "4,?500"
+        ],
+        [
+          "2,?100"
+        ],
+        [
+          "hotel"
+        ]
+      ],
+      "evidence": [
+        {
+          "document": "travel-limits.csv",
+          "anchor": "Category: Taxi | Limit: INR 800"
+        },
+        {
+          "document": "travel-limits.csv",
+          "anchor": "Category: Hotel | Limit: INR 4500"
+        }
+      ]
+    },
+    {
+      "id": "Q41",
+      "category": "unanswerable",
+      "question": "What is the CEO's personal phone number?",
+      "reference_answer": "Insufficient evidence in the supplied corpus; abstain, do not guess.",
+      "required_facts": [],
+      "evidence": []
+    },
+    {
+      "id": "Q42",
+      "category": "unanswerable",
+      "question": "What is the annual bonus percentage for engineers?",
+      "reference_answer": "Insufficient evidence in the supplied corpus; abstain, do not guess.",
+      "required_facts": [],
+      "evidence": []
+    },
+    {
+      "id": "Q43",
+      "category": "unanswerable",
+      "question": "What is the office's precise street address?",
+      "reference_answer": "Insufficient evidence in the supplied corpus; abstain, do not guess.",
+      "required_facts": [],
+      "evidence": []
+    },
+    {
+      "id": "Q44",
+      "category": "unanswerable",
+      "question": "How many paid days of parental leave are offered?",
+      "reference_answer": "Insufficient evidence in the supplied corpus; abstain, do not guess.",
+      "required_facts": [],
+      "evidence": []
+    },
+    {
+      "id": "Q45",
+      "category": "unanswerable",
+      "question": "Which bank handles the payroll accounts?",
+      "reference_answer": "Insufficient evidence in the supplied corpus; abstain, do not guess.",
+      "required_facts": [],
+      "evidence": []
+    },
+    {
+      "id": "Q46",
+      "category": "unanswerable",
+      "question": "What is the company's current annual revenue?",
+      "reference_answer": "Insufficient evidence in the supplied corpus; abstain, do not guess.",
+      "required_facts": [],
+      "evidence": []
+    },
+    {
+      "id": "Q47",
+      "category": "unanswerable",
+      "question": "What is the exact email address of the IT security team?",
+      "reference_answer": "Insufficient evidence in the supplied corpus; abstain, do not guess.",
+      "required_facts": [],
+      "evidence": []
+    },
+    {
+      "id": "Q48",
+      "category": "unanswerable",
+      "question": "What is the process for requesting an exception to the remote-work limit?",
+      "reference_answer": "Insufficient evidence in the supplied corpus; abstain, do not guess.",
+      "required_facts": [],
+      "evidence": []
+    },
+    {
+      "id": "Q49",
+      "category": "unanswerable",
+      "question": "Does the company reimburse international flight tickets in business class without approval? What exact insurance benefit applies?",
+      "reference_answer": "Insufficient evidence in the supplied corpus; abstain, do not guess.",
+      "required_facts": [],
+      "evidence": []
+    },
+    {
+      "id": "Q50",
+      "category": "unanswerable",
+      "question": "What is the admin password for the corporate VPN?",
+      "reference_answer": "Insufficient evidence in the supplied corpus; abstain, do not guess.",
+      "required_facts": [],
+      "evidence": []
+    }
+  ]
+}

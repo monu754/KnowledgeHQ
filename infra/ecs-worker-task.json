@@ -1,0 +1,4 @@
+{
+  "family":"knowledge-worker","networkMode":"awsvpc","requiresCompatibilities":["FARGATE"],"cpu":"1024","memory":"2048","executionRoleArn":"REPLACE_EXECUTION_ROLE_ARN","taskRoleArn":"REPLACE_APPLICATION_ROLE_ARN",
+  "containerDefinitions":[{"name":"worker","image":"REPLACE_BACKEND_IMAGE_DIGEST","essential":true,"command":["python","-m","app.worker"],"environment":[{"name":"STORAGE_BACKEND","value":"s3"},{"name":"S3_BUCKET","value":"REPLACE_BUCKET"},{"name":"AWS_REGION","value":"ap-south-1"}],"secrets":[{"name":"DATABASE_URL","valueFrom":"REPLACE_DB_URL_SECRET_ARN"},{"name":"JWT_SECRET","valueFrom":"REPLACE_JWT_SECRET_ARN"},{"name":"OPENAI_API_KEY","valueFrom":"REPLACE_OPENAI_SECRET_ARN"},{"name":"MODEL_PRICING_JSON","valueFrom":"REPLACE_PRICING_SECRET_ARN"}],"logConfiguration":{"logDriver":"awslogs","options":{"awslogs-group":"REPLACE_LOG_GROUP","awslogs-region":"ap-south-1","awslogs-stream-prefix":"worker"}}}]
+}

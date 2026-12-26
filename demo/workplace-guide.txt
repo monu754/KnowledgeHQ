@@ -1,0 +1,7 @@
+NORTHSTAR SYSTEMS - FICTIONAL DEMONSTRATION COMPANY
+IT and Workplace Guide | Version 1.0
+
+Equipment: Request a company laptop through the IT service desk. Standard laptops are issued within 3 business days after the ticket is approved.
+Support: Routine IT requests are acknowledged within 4 working hours. For a critical service outage, telephone the IT service desk immediately.
+Remote access: Employees must use the approved VPN and multi-factor authentication when accessing corporate systems remotely. Personal devices must not be used to access confidential company data.
+Office access: Employees collect an access badge from Facilities on their first working day. Report lost badges to Facilities immediately.

@@ -1,0 +1,502 @@
+{
+  "total": 70,
+  "complete": 13,
+  "percent": 18.571428571428573,
+  "counts": {
+    "pass": 13,
+    "partial": 14,
+    "blocked": 43
+  },
+  "checks": [
+    {
+      "id": "1.1",
+      "section": "Core functionality",
+      "check": "User registration and login work",
+      "status": "blocked",
+      "evidence": "Real Postgres API test: test_upload_validation_duplicate_and_login."
+    },
+    {
+      "id": "1.2",
+      "section": "Core functionality",
+      "check": "Users can create or join an organisation",
+      "status": "blocked",
+      "evidence": "Invitation/create-tenant integration tests authored; database required."
+    },
+    {
+      "id": "1.3",
+      "section": "Core functionality",
+      "check": "Roles and permissions work correctly",
+      "status": "blocked",
+      "evidence": "ABC/XYZ admin-manager-employee ACL matrix in test_tenant_rbac_storage_and_citations."
+    },
+    {
+      "id": "1.4",
+      "section": "Core functionality",
+      "check": "PDF, DOCX, TXT and CSV uploads work",
+      "status": "partial",
+      "evidence": "TXT/CSV extraction verified offline; full upload/worker/PDF/DOCX test awaits runtime."
+    },
+    {
+      "id": "1.5",
+      "section": "Core functionality",
+      "check": "Invalid and oversized files are rejected",
+      "status": "partial",
+      "evidence": "Malformed-file tests passed; multipart size limit integration test not run."
+    },
+    {
+      "id": "1.6",
+      "section": "Core functionality",
+      "check": "Document processing status updates correctly",
+      "status": "blocked",
+      "evidence": "Full worker status and retry test authored."
+    },
+    {
+      "id": "1.7",
+      "section": "Core functionality",
+      "check": "Document deletion removes associated content and embeddings",
+      "status": "blocked",
+      "evidence": "Physical object, vector cascade, status 202 and durable retry tests authored."
+    },
+    {
+      "id": "1.8",
+      "section": "Core functionality",
+      "check": "Users can ask questions about uploaded documents",
+      "status": "blocked",
+      "evidence": "Mock-provider real SQL integration and live evaluation pending."
+    },
+    {
+      "id": "1.9",
+      "section": "Core functionality",
+      "check": "Conversation history persists after logout and login",
+      "status": "blocked",
+      "evidence": "Re-login persistence assertions authored."
+    },
+    {
+      "id": "1.10",
+      "section": "Core functionality",
+      "check": "Citations open the correct source document",
+      "status": "blocked",
+      "evidence": "Passage preview/download API tests and browser click-through required."
+    },
+    {
+      "id": "1.11",
+      "section": "Core functionality",
+      "check": "The assistant handles questions with no supporting evidence",
+      "status": "partial",
+      "evidence": "Fail-closed unit tests pass; real vector/LLM unknown cases unexecuted."
+    },
+    {
+      "id": "2.1",
+      "section": "RAG and AI quality",
+      "check": "Text extraction is accurate on representative documents",
+      "status": "partial",
+      "evidence": "TXT/CSV gold anchors tested; genuine PDF/DOCX fixtures pending dependencies."
+    },
+    {
+      "id": "2.2",
+      "section": "RAG and AI quality",
+      "check": "Chunking preserves relevant context",
+      "status": "pass",
+      "evidence": "test_chunk_bounds_and_overlap, test_meaningful_sentence_boundary, test_policy_sections_and_exact_locators and all corpus anchors pass."
+    },
+    {
+      "id": "2.3",
+      "section": "RAG and AI quality",
+      "check": "Embeddings are stored correctly",
+      "status": "blocked",
+      "evidence": "Actual returned model and vector dimension persistence test authored; provider and DB required."
+    },
+    {
+      "id": "2.4",
+      "section": "RAG and AI quality",
+      "check": "pgvector similarity search returns relevant chunks",
+      "status": "blocked",
+      "evidence": "Exact/HNSW ordering and actual query plan test authored."
+    },
+    {
+      "id": "2.5",
+      "section": "RAG and AI quality",
+      "check": "Retrieval respects organisation and document permissions",
+      "status": "blocked",
+      "evidence": "Vector/hybrid candidate inspection under ABC/XYZ and employee ACLs authored."
+    },
+    {
+      "id": "2.6",
+      "section": "RAG and AI quality",
+      "check": "Reranking improves retrieval where implemented",
+      "status": "partial",
+      "evidence": "Controlled relevance fixture improves rank; actual 50-case baseline comparison required."
+    },
+    {
+      "id": "2.7",
+      "section": "RAG and AI quality",
+      "check": "Answers are grounded in retrieved context",
+      "status": "partial",
+      "evidence": "Per-claim quote/ref validation and verifier verdict tests pass; live entailment unmeasured."
+    },
+    {
+      "id": "2.8",
+      "section": "RAG and AI quality",
+      "check": "Citations point to the actual supporting passages",
+      "status": "partial",
+      "evidence": "Verbatim quote validation passed; runtime passage endpoint and human citation review pending."
+    },
+    {
+      "id": "2.9",
+      "section": "RAG and AI quality",
+      "check": "Multi-document questions work",
+      "status": "blocked",
+      "evidence": "10 labelled questions and multi-citation integration test; real models untested."
+    },
+    {
+      "id": "2.10",
+      "section": "RAG and AI quality",
+      "check": "Unanswerable questions do not produce fabricated answers",
+      "status": "partial",
+      "evidence": "Unit abstention/invalid-citation tests passed; 10 live negative cases unexecuted."
+    },
+    {
+      "id": "2.11",
+      "section": "RAG and AI quality",
+      "check": "A repeatable evaluation dataset exists",
+      "status": "pass",
+      "evidence": "test_fifty_gold_labels_match_documents verifies 50 unique questions in 20/10/10/10 categories and every label against extracted sample corpus."
+    },
+    {
+      "id": "2.12",
+      "section": "RAG and AI quality",
+      "check": "Retrieval and answer-quality metrics are recorded",
+      "status": "partial",
+      "evidence": "Scoring and failure denominator tests pass; no live run/report or reviewer grades yet."
+    },
+    {
+      "id": "3.1",
+      "section": "Security",
+      "check": "Passwords are securely hashed",
+      "status": "blocked",
+      "evidence": "Argon2id hash and password verification assertion authored; dependency missing."
+    },
+    {
+      "id": "3.2",
+      "section": "Security",
+      "check": "JWT validation is enforced on protected endpoints",
+      "status": "blocked",
+      "evidence": "Invalid signed-token and active user checks authored."
+    },
+    {
+      "id": "3.3",
+      "section": "Security",
+      "check": "Backend enforces RBAC",
+      "status": "blocked",
+      "evidence": "Administration and visibility assertions require real API/database."
+    },
+    {
+      "id": "3.4",
+      "section": "Security",
+      "check": "Cross-tenant retrieval is blocked",
+      "status": "blocked",
+      "evidence": "Bidirectional vector and lexical candidate assertions; must pass before release."
+    },
+    {
+      "id": "3.5",
+      "section": "Security",
+      "check": "Cross-tenant document downloads are blocked",
+      "status": "blocked",
+      "evidence": "ABC/XYZ download and passage ID manipulation assertions authored."
+    },
+    {
+      "id": "3.6",
+      "section": "Security",
+      "check": "Cross-tenant conversation access is blocked",
+      "status": "blocked",
+      "evidence": "Read, ask and feedback cross-tenant assertions authored."
+    },
+    {
+      "id": "3.7",
+      "section": "Security",
+      "check": "Prompt injection in uploaded documents is tested",
+      "status": "partial",
+      "evidence": "Known-marker/hidden-character filter and per-claim validation unit tests pass; hostile upload + verifier and live attack tests still pending."
+    },
+    {
+      "id": "3.8",
+      "section": "Security",
+      "check": "File upload validation is enforced",
+      "status": "partial",
+      "evidence": "File parser tests pass; endpoint checks for invalid/oversized payloads pending."
+    },
+    {
+      "id": "3.9",
+      "section": "Security",
+      "check": "Secrets are not committed to GitHub",
+      "status": "blocked",
+      "evidence": "Workspace has no Git repository; ignore rules present, actual tracked history/remote scan not possible."
+    },
+    {
+      "id": "3.10",
+      "section": "Security",
+      "check": "Rate limiting is enabled",
+      "status": "blocked",
+      "evidence": "Real database atomic concurrency and 429 assertions authored, not run."
+    },
+    {
+      "id": "3.11",
+      "section": "Security",
+      "check": "Sensitive content is excluded from unnecessary logs",
+      "status": "partial",
+      "evidence": "Allowlisted formatter test passes; inspect actual API, worker, proxy and provider logs."
+    },
+    {
+      "id": "3.12",
+      "section": "Security",
+      "check": "Audit logs record important administrative actions",
+      "status": "blocked",
+      "evidence": "Audit rows created by code and delete audit assertion authored; DB/administrative scenario required."
+    },
+    {
+      "id": "4.1",
+      "section": "Performance and reliability",
+      "check": "Average latency is measured",
+      "status": "blocked",
+      "evidence": "Seeded real SQL average and end-to-end instrumentation test authored."
+    },
+    {
+      "id": "4.2",
+      "section": "Performance and reliability",
+      "check": "P50, P95 and P99 latency are calculated when enough data exists",
+      "status": "blocked",
+      "evidence": "100 known samples and expected percentile assertions authored."
+    },
+    {
+      "id": "4.3",
+      "section": "Performance and reliability",
+      "check": "Retrieval and generation latency are separated",
+      "status": "blocked",
+      "evidence": "Separate clocks and SQL checks authored; runtime unverified."
+    },
+    {
+      "id": "4.4",
+      "section": "Performance and reliability",
+      "check": "LLM token usage is recorded",
+      "status": "blocked",
+      "evidence": "Provider mock usage and correlation assertions authored."
+    },
+    {
+      "id": "4.5",
+      "section": "Performance and reliability",
+      "check": "Estimated LLM costs are calculated correctly",
+      "status": "pass",
+      "evidence": "test_exact_model and test_invalid verify per-million-token arithmetic, exact model lookup and invalid/unpriced rates. Database persistence still awaits integration."
+    },
+    {
+      "id": "4.6",
+      "section": "Performance and reliability",
+      "check": "Failed LLM calls are handled",
+      "status": "blocked",
+      "evidence": "Mock upstream failure and 429/503 handling integration tests authored."
+    },
+    {
+      "id": "4.7",
+      "section": "Performance and reliability",
+      "check": "Document processing failures can be retried",
+      "status": "blocked",
+      "evidence": "Failure/re-index/worker lifecycle integration test authored."
+    },
+    {
+      "id": "4.8",
+      "section": "Performance and reliability",
+      "check": "Concurrent requests are tested",
+      "status": "blocked",
+      "evidence": "Threaded real rate-limit and tenant read tests authored; no load test executed."
+    },
+    {
+      "id": "4.9",
+      "section": "Performance and reliability",
+      "check": "Database indexes are checked",
+      "status": "blocked",
+      "evidence": "Index migration, pg_indexes and HNSW EXPLAIN assertions authored."
+    },
+    {
+      "id": "4.10",
+      "section": "Performance and reliability",
+      "check": "Large document uploads are tested",
+      "status": "blocked",
+      "evidence": "Oversized and representative near-limit upload/indexing fixtures authored; execution pending."
+    },
+    {
+      "id": "4.11",
+      "section": "Performance and reliability",
+      "check": "API errors do not expose internal stack traces",
+      "status": "partial",
+      "evidence": "Safe formatter tests pass; API sanitized failure assertions and runtime logs pending."
+    },
+    {
+      "id": "5.1",
+      "section": "Deployment and DevOps",
+      "check": "Dockerfiles build successfully",
+      "status": "blocked",
+      "evidence": "Docker client installed, engine unavailable."
+    },
+    {
+      "id": "5.2",
+      "section": "Deployment and DevOps",
+      "check": "Docker Compose starts the full local application",
+      "status": "blocked",
+      "evidence": "Compose syntax/expanded configuration validated; daemon unavailable."
+    },
+    {
+      "id": "5.3",
+      "section": "Deployment and DevOps",
+      "check": "Database migrations run successfully",
+      "status": "blocked",
+      "evidence": "Five sequential migrations, actual Alembic upgrade on isolated pgvector needed."
+    },
+    {
+      "id": "5.4",
+      "section": "Deployment and DevOps",
+      "check": "Environment variables are documented",
+      "status": "pass",
+      "evidence": "test_environment_and_backup_documentation checks all .env.example keys appear in README; configuration reviewed."
+    },
+    {
+      "id": "5.5",
+      "section": "Deployment and DevOps",
+      "check": "Frontend and backend communicate correctly",
+      "status": "blocked",
+      "evidence": "TypeScript build and browser/API smoke test pending npm dependencies and Docker."
+    },
+    {
+      "id": "5.6",
+      "section": "Deployment and DevOps",
+      "check": "Automated tests run in CI",
+      "status": "blocked",
+      "evidence": "CI workflow defined; no Git repository/remote run."
+    },
+    {
+      "id": "5.7",
+      "section": "Deployment and DevOps",
+      "check": "AWS infrastructure is configured",
+      "status": "blocked",
+      "evidence": "Starter templates reviewed as source, no AWS deployment or CloudFormation validation."
+    },
+    {
+      "id": "5.8",
+      "section": "Deployment and DevOps",
+      "check": "S3 document access is secure",
+      "status": "blocked",
+      "evidence": "Private bucket, encryption and IAM template; real permission tests pending."
+    },
+    {
+      "id": "5.9",
+      "section": "Deployment and DevOps",
+      "check": "Production database connectivity is verified",
+      "status": "blocked",
+      "evidence": "No production database deployed."
+    },
+    {
+      "id": "5.10",
+      "section": "Deployment and DevOps",
+      "check": "CloudWatch logs and monitoring work",
+      "status": "blocked",
+      "evidence": "CloudWatch configuration and logging events authored; no runtime AWS verification."
+    },
+    {
+      "id": "5.11",
+      "section": "Deployment and DevOps",
+      "check": "HTTPS and production CORS are configured",
+      "status": "blocked",
+      "evidence": "Production instructions and explicit origin configuration, no deployed HTTPS/CORS smoke test."
+    },
+    {
+      "id": "5.12",
+      "section": "Deployment and DevOps",
+      "check": "A backup and recovery strategy is documented",
+      "status": "pass",
+      "evidence": "docs/backup-recovery.md reviewed and test_environment_and_backup_documentation verifies key recovery steps; actual restore drill not performed."
+    },
+    {
+      "id": "6.1",
+      "section": "Portfolio and demonstration",
+      "check": "README explains the business problem",
+      "status": "pass",
+      "evidence": "test_required_diagrams_and_business_description and manual README content review."
+    },
+    {
+      "id": "6.2",
+      "section": "Portfolio and demonstration",
+      "check": "Architecture diagram is included",
+      "status": "pass",
+      "evidence": "Mermaid flowchart reviewed and static documentation test passes."
+    },
+    {
+      "id": "6.3",
+      "section": "Portfolio and demonstration",
+      "check": "Database ER diagram is included",
+      "status": "pass",
+      "evidence": "Mermaid ER entities reviewed and static documentation test passes."
+    },
+    {
+      "id": "6.4",
+      "section": "Portfolio and demonstration",
+      "check": "Ingestion sequence diagram is included",
+      "status": "pass",
+      "evidence": "Reviewed ingestion sequence in docs/architecture.md; documentation test passes."
+    },
+    {
+      "id": "6.5",
+      "section": "Portfolio and demonstration",
+      "check": "Question-answering sequence diagram is included",
+      "status": "pass",
+      "evidence": "Reviewed question-answering sequence, claim verifier and authorization recheck; documentation test passes."
+    },
+    {
+      "id": "6.6",
+      "section": "Portfolio and demonstration",
+      "check": "Screenshots show the actual working application",
+      "status": "blocked",
+      "evidence": "Application has not run; no screenshot substituted."
+    },
+    {
+      "id": "6.7",
+      "section": "Portfolio and demonstration",
+      "check": "Sample company documents are included",
+      "status": "pass",
+      "evidence": "Five synthetic fixtures read and every expected gold anchor tested."
+    },
+    {
+      "id": "6.8",
+      "section": "Portfolio and demonstration",
+      "check": "Five-minute demo has been rehearsed",
+      "status": "blocked",
+      "evidence": "Script prepared, live rehearsal pending."
+    },
+    {
+      "id": "6.9",
+      "section": "Portfolio and demonstration",
+      "check": "Demo citations are verified",
+      "status": "partial",
+      "evidence": "Gold evidence anchors verified statically; actual generated citations and click-through not verified."
+    },
+    {
+      "id": "6.10",
+      "section": "Portfolio and demonstration",
+      "check": "Business value assumptions are documented",
+      "status": "pass",
+      "evidence": "Hypothetical 200 staff-hours/month example reviewed; test_hypothetical_value_and_honest_limitations passes."
+    },
+    {
+      "id": "6.11",
+      "section": "Portfolio and demonstration",
+      "check": "Known limitations are disclosed",
+      "status": "pass",
+      "evidence": "README limitations and verification blockers reviewed; documentation test passes."
+    },
+    {
+      "id": "6.12",
+      "section": "Portfolio and demonstration",
+      "check": "No secrets or private documents are present in the repository",
+      "status": "blocked",
+      "evidence": "Synthetic fixtures and source only selected for archive, but no Git repository or history to certify. Re-run mandatory secret scan before publishing."
+    }
+  ]
+}
