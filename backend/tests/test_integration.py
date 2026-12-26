@@ -298,3 +298,30 @@ def test_latency_usage_and_multi_document_citations(client,monkeypatch):
     assert report['questions']==100 and report['failed_questions']==1 and report['average_latency_ms']==pytest.approx(50.5)
     assert report['p50']==pytest.approx(50.5) and report['p95']==pytest.approx(95.05) and report['p99']==pytest.approx(99.01)
     assert report['retrieval_ms']==2 and report['generation_ms']==3
+
+
+def test_rate_limit_minute_rollover_and_cleanup(monkeypatch):
+    import hashlib
+    from types import SimpleNamespace
+    from fastapi import HTTPException
+    from app import security
+    from app.models import RateLimit
+
+    identity = 'rollover:' + uuid4().hex
+    key = hashlib.sha256(identity.encode()).hexdigest()
+    import time
+    clock = SimpleNamespace(value=int(time.time()))
+    monkeypatch.setattr(security, 'time', SimpleNamespace(time=lambda: clock.value))
+    bucket = clock.value // 60
+    with SessionLocal() as db:
+        db.add(RateLimit(key=key, window_start=bucket-61, count=9))
+        db.commit()
+    security.rate_limit(identity, 1)
+    with pytest.raises(HTTPException) as exc:
+        security.rate_limit(identity, 1)
+    assert exc.value.status_code == 429
+    clock.value += 60
+    security.rate_limit(identity, 1)
+    with SessionLocal() as db:
+        rows = db.scalars(select(RateLimit).where(RateLimit.key == key)).all()
+        assert {row.window_start: row.count for row in rows} == {bucket: 2, bucket+1: 1}

@@ -17,7 +17,7 @@ DDL = [
     'CREATE TABLE messages (id varchar(36) PRIMARY KEY, conversation_id varchar(36) NOT NULL REFERENCES conversations(id) ON DELETE CASCADE, role varchar(16) NOT NULL, content text NOT NULL, citations json NOT NULL, feedback boolean, created_at timestamptz NOT NULL)',
     'CREATE TABLE usage_events (id varchar(36) PRIMARY KEY, organization_id varchar(36) NOT NULL, user_id varchar(36) NOT NULL, kind varchar(16) NOT NULL, model varchar(120) NOT NULL, api_requests integer NOT NULL, input_tokens integer NOT NULL, output_tokens integer NOT NULL, estimated_cost double precision, latency_ms double precision NOT NULL, retrieval_ms double precision NOT NULL, generation_ms double precision NOT NULL, success boolean NOT NULL, created_at timestamptz NOT NULL, FOREIGN KEY(user_id,organization_id) REFERENCES users(id,organization_id))',
     'CREATE TABLE audit_events (id varchar(36) PRIMARY KEY, organization_id varchar(36) NOT NULL REFERENCES organizations(id), actor_id varchar(36) NOT NULL, action varchar(64) NOT NULL, target_id varchar(36) NOT NULL, created_at timestamptz NOT NULL)',
-    'CREATE TABLE rate_limits (key varchar(128) NOT NULL, window integer NOT NULL, count integer NOT NULL, PRIMARY KEY(key,window))',
+    'CREATE TABLE rate_limits (key varchar(128) NOT NULL, "window" integer NOT NULL, count integer NOT NULL, PRIMARY KEY(key,"window"))',
     'CREATE INDEX ix_users_organization_id ON users(organization_id)',
     'CREATE INDEX ix_invitations_organization_id ON invitations(organization_id)',
     'CREATE INDEX ix_documents_organization_id ON documents(organization_id)',

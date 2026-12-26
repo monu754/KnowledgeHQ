@@ -68,12 +68,12 @@ def get_document(db: Session, user: User, document_id: str, write=False):
 
 def rate_limit(identity: str, limit: int = 30):
     key = hashlib.sha256(identity.encode()).hexdigest()
-    window = int(time.time()) // 60
+    window_start = int(time.time()) // 60
     with SessionLocal() as db:
-        stmt = insert(RateLimit).values(key=key, window=window, count=1)
-        stmt = stmt.on_conflict_do_update(index_elements=['key','window'], set_={'count':RateLimit.count+1}).returning(RateLimit.count)
+        stmt = insert(RateLimit).values(key=key, window_start=window_start, count=1)
+        stmt = stmt.on_conflict_do_update(index_elements=['key','window_start'], set_={'count':RateLimit.count+1}).returning(RateLimit.count)
         count = db.scalar(stmt)
-        db.execute(delete(RateLimit).where(RateLimit.window < window-60))
+        db.execute(delete(RateLimit).where(RateLimit.window_start < window_start-60))
         db.commit()
     if count > limit:
         raise HTTPException(429, 'Too many requests; try again shortly', headers={'Retry-After':'60'})

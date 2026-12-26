@@ -133,7 +133,7 @@ class AuditEvent(Base):
 class RateLimit(Base):
     __tablename__ = 'rate_limits'
     key: Mapped[str] = mapped_column(String(128), primary_key=True)
-    window: Mapped[int] = mapped_column(Integer, primary_key=True)
+    window_start: Mapped[int] = mapped_column(Integer, primary_key=True)
     count: Mapped[int] = mapped_column(Integer, default=1)
 
 

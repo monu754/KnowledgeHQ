@@ -32,6 +32,8 @@ jobs:
           cache-dependency-path: backend/requirements.txt
       - run: pip install -r requirements.txt
       - run: alembic upgrade head
+      - run: alembic downgrade base
+      - run: alembic upgrade head
       - run: python -m pytest -q
   frontend:
     runs-on: ubuntu-latest
