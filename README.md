@@ -2,15 +2,67 @@
 
 [![Build and test](https://github.com/monu754/KnowledgeHQ/actions/workflows/ci.yml/badge.svg)](https://github.com/monu754/KnowledgeHQ/actions/workflows/ci.yml)
 
-KnowledgeHQ helps teams search internal knowledge in plain English. Upload a policy, ask a question, then open the cited passage to check the answer against the original document.
+**KnowledgeHQ is a document search and Q&A workspace for teams.** Employees can search internal knowledge in plain English, check the passage behind an answer and download the original file.
 
-> **How soon must I submit an expense claim?**
->
-> Within 30 calendar days. Include the receipt and a justification.
->
-> Source &middot; [Fictional expense policy](demo/expense-policy.txt)
+[Try it locally](#run-locally) &middot; [Project flow](#project-flow) &middot; [Engineering challenges](#engineering-challenges) &middot; [API](docs/api.md)
 
-[Setup guide](SETUP_AND_RUN.md) &middot; [Sample questions](docs/demo.md) &middot; [Architecture](docs/architecture.md) &middot; [API](docs/api.md)
+## The problem
+
+An employee has a travel receipt and two questions. Is there still time to claim the expense? What proof does Finance need? Searching for "expenses" may find the handbook, a travel spreadsheet and a reimbursement policy. The employee still has to find the right paragraph and check which rules apply.
+
+## What we built
+
+In **Knowledge base**, a team member uploads the reimbursement policy and chooses who can read it. Once it is indexed, an employee opens **AI assistant** and asks a question.
+
+> **How soon must I submit an expense claim, and what do I need to include?**
+>
+> Submit it within **30 calendar days of the transaction**. Include the receipt and a business justification.
+>
+> Example based on [Expense Reimbursement, Submission](demo/expense-policy.txt).
+
+The employee can open the cited passage, compare the wording and flag an unhelpful answer. If the documents do not cover a question, the assistant should say so. Try both cases with the [fictional policies](docs/demo.md).
+
+| Workspace | What people can do |
+| --- | --- |
+| Overview | Check document counts and question activity. |
+| Knowledge base | Upload PDF, DOCX, TXT or CSV files, check indexing progress and reindex a document. |
+| AI assistant | Ask questions, review earlier conversations and inspect sources. |
+| Team | Administrators invite members and manage roles. |
+| Analytics | Review token usage by model and estimate costs using configured prices. |
+
+## Project flow
+
+```mermaid
+flowchart TD
+    A[Upload a document in React] --> B[FastAPI stores the file and queues a job]
+    B --> C[Worker extracts text and splits it into passages]
+    C --> D[(PostgreSQL and pgvector)]
+    E[Ask a question] --> F[Search only documents the reader can access]
+    D --> F
+    F --> G[Rank matching passages]
+    G --> H{Enough evidence?}
+    H -->|No| I[Explain that the sources are insufficient]
+    H -->|Yes| J[Generate an answer and check its claims]
+    J -->|Supported| K[Show the answer with citations]
+    J -->|Unsupported| I
+    K --> L[Open the source passage]
+```
+
+**Indexing** runs in a separate worker so an upload can return before processing finishes. The worker keeps source locations alongside the text and embeddings. That is how a citation can take a reader back to the right page or section.
+
+**Answering** combines keyword matches with semantic similarity. The API reranks the results, limits the text sent to the model and checks quoted evidence. Opening a source triggers a fresh permission check. The [architecture guide](docs/architecture.md) shows the database relationships and request sequences.
+
+## Engineering challenges
+
+| What went wrong or could go wrong | How we handled it |
+| --- | --- |
+| The TypeScript build failed on the negative feedback button. | We changed the Lucide import and component from `ThumbDown` to `ThumbsDown`. CI runs the production build on every push. |
+| PostgreSQL rejected the rate-limit table because `window` is a reserved word. | We quoted the original column and added a [reversible migration](backend/alembic/versions/0006_rate_limit_window_start.py) to rename it to `window_start` while preserving counters. CI now upgrades, rolls back and upgrades a fresh database. |
+| A rate limit could keep blocking users after the minute changed. | An [integration test](backend/tests/test_integration.py) advances a simulated clock and checks rejection, recovery in the next minute and cleanup of stale counters. |
+| A relevant passage can still miss a condition such as a deadline. | The assistant checks claims against source quotes and can decline to answer. The [50-question evaluation](docs/evaluation.md) includes questions with no answer in the corpus. |
+| Two organizations can have similar policies with different rules. | The API filters by organization and visibility during retrieval and checks access again on passage and file requests. |
+
+See the [build and migration fixes](https://github.com/monu754/KnowledgeHQ/commit/d170b6a) and [verification guide](docs/verification.md).
 
 ## Run locally
 
@@ -40,13 +92,6 @@ The migration container should exit with code 0. Once [health](http://localhost:
 3. Ask for the CEO's personal phone number. With only this file indexed, the assistant should say it lacks evidence.
 
 If indexing stalls, run `docker compose logs --tail 100 worker`. Use `docker compose stop` to pause the stack and `docker compose up -d` to resume with your data intact.
-
-## How it works
-
-- **Ingestion** &middot; A background worker extracts text from PDF, DOCX, TXT and CSV files, splits it into passages and stores embeddings in PostgreSQL with pgvector.
-- **Access** &middot; FastAPI scopes searches and downloads to the user's organization and document permissions. Admins invite members as employees, managers or admins.
-- **Answers** &middot; The API combines vector and keyword search, reranks passages and checks supporting quotes. The React interface lets readers inspect citations and leave feedback.
-- **Usage** &middot; Analytics track model and token usage. Cost estimates depend on configured prices. The [evaluation guide](docs/evaluation.md) explains how to score 50 labelled questions.
 
 ## Configuration
 
