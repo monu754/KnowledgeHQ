@@ -1,4 +1,8 @@
-# Repository readiness audit
+# Historical snapshot - 26 December 2026
+
+> This pre-release review predates the build and migration fixes. Its findings and counts describe the original review only. See [current verification](verification.md) for repeatable checks.
+
+## Repository readiness audit
 
 **Date:** 26 December 2026. **Scope:** current KnowledgeHQ source tree, both older local ZIP archives (read-only), README, configuration, tests, migration files, synthetic corpus, and dependency declarations. This is not a penetration test or a successful deployment.
 

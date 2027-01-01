@@ -1,10 +1,10 @@
-# Architecture and implementation plan
+# KnowledgeHQ architecture
 
-## Phase 1: architecture
+## Runtime components
 
 ```mermaid
 flowchart LR
-  B[React dashboard] -->|HTTPS JSON| A[FastAPI]
+  B[React dashboard] -->|JSON via /api| A[FastAPI]
   A --> Auth[JWT and tenant policy]
   Auth --> D[(PostgreSQL + pgvector)]
   A --> S[Private object storage]
@@ -22,7 +22,7 @@ flowchart LR
 
 Local Docker uses a shared private mounted storage directory, with S3 selected by configuration in AWS. The worker claims durable database jobs independently of HTTP requests. Synchronous chat calls are bounded by provider timeouts. Recall-first exact cosine search with SQL filters is the default; an optional HNSW index using bounded iterative scans is available for larger corpora. A GIN full-text index adds lexical candidates. A dependency-free reranker combines cosine similarity, term overlap, source diversity and near-duplicate suppression, then bounds context size. Known injection markers are excluded from context. A generation step produces individual claims with verbatim source quotes, and an independent verification step checks support and completeness by default. The provider boundary supports replacement of embeddings and generation without coupling retrieval to an API vendor.
 
-## Phase 2: schema and tenant policies
+## Data model and tenant access
 
 ```mermaid
 erDiagram
@@ -93,17 +93,8 @@ sequenceDiagram
   end
 ```
 
-## Implementation plan
+## Local startup
 
-1. Architecture and threat boundaries (this document).
-2. SQLAlchemy schema and reproducible Alembic migration.
-3. FastAPI authentication, invitations, membership and access policies.
-4. Private storage, upload validation, durable ingestion and document lifecycle.
-5. OpenAI integration, exact vector retrieval, structured citations and abstention.
-6. React dashboard, document/library management, chat and user management.
-7. Latency/usage/pricing metrics and analytics filters.
-8. Unit and PostgreSQL-backed integration tests, including isolation attacks.
-9. Docker Compose reproducible local environment.
-10. AWS configuration, deployment guide and CI.
-11. Build, test and smoke verification; report blocked verification honestly.
-12. Demo knowledge base, script, README and limitations.
+[Compose](../compose.yaml) waits for PostgreSQL to accept connections before running Alembic. The API and worker start after migrations succeed. The frontend waits for API health and exposes the app on loopback port 8080.
+
+The health endpoint checks database connectivity. To verify the worker and provider as well, follow the [sample walkthrough](demo.md).

@@ -1,4 +1,8 @@
-# Engineering acceptance audit
+# Historical snapshot - 26 December 2026
+
+> This pre-release review predates the build and migration fixes. Its findings and counts describe the original review only. See [current verification](verification.md) for repeatable checks.
+
+## Engineering acceptance audit
 
 **13/70 complete (18.6%)** · 14 partially verified · 43 blocked/unverified.
 
@@ -107,4 +111,3 @@ This replaces the reset checklist using evidence from the current Windows worksp
 ## Conditions for changing status
 
 Run tests on migrated PostgreSQL with `RUN_INTEGRATION=1`, verify the web build and browser smoke test, run the 50-question live evaluation plus human review, rehearse the demo, and independently verify deployment/backup/security in staging. Cross-tenant access must never pass. Record the command, environment, timestamp and actual result for each upgraded check. Review [evaluation protocol](evaluation.md) and [verification report](verification.md). Revert a check to PARTIAL/BLOCKED if a later regression invalidates its evidence.
-
