@@ -4,7 +4,7 @@
 
 **KnowledgeHQ is a document search and Q&A workspace for teams.** Employees can search internal knowledge in plain English, check the passage behind an answer and download the original file.
 
-[Try it locally](#run-locally) &middot; [Project flow](#project-flow) &middot; [Engineering challenges](#engineering-challenges) &middot; [API](docs/api.md)
+[Screenshots](#product-tour) &middot; [Tech stack](#tech-stack) &middot; [Try it locally](#run-locally) &middot; [Project flow](#project-flow) &middot; [Engineering challenges](#engineering-challenges) &middot; [API](docs/api.md)
 
 ## The problem
 
@@ -22,13 +22,47 @@ In **Knowledge base**, a team member uploads the reimbursement policy and choose
 
 The employee can open the cited passage, compare the wording and flag an unhelpful answer. If the documents do not cover a question, the assistant should say so. Try both cases with the [fictional policies](docs/demo.md).
 
-| Workspace | What people can do |
-| --- | --- |
-| Overview | Check document counts and question activity. |
-| Knowledge base | Upload PDF, DOCX, TXT or CSV files, check indexing progress and reindex a document. |
-| AI assistant | Ask questions, review earlier conversations and inspect sources. |
-| Team | Administrators invite members and manage roles. |
-| Analytics | Review token usage by model and estimate costs using configured prices. |
+## Product tour
+
+These screenshots show the local app running with the [fictional Northstar Systems documents](demo/).
+
+### Dashboard
+
+The overview shows how many documents are ready to search, recent uploads and shortcuts for common tasks.
+
+![Dashboard with five indexed files and quick actions](docs/screenshots/dashboard.png)
+
+### Knowledge base
+
+Check who can read each file and whether indexing has finished. The actions on each row let you download, reindex or remove a document.
+
+![Knowledge base showing four text policies and one CSV file, all indexed](docs/screenshots/knowledge-base.png)
+
+### AI assistant with citations
+
+Open a citation to compare the answer with the original passage. Here, line 4 of the expense policy confirms both the 30-day deadline and the required documentation.
+
+![Expense claim answer with the supporting quote and original passage expanded](docs/screenshots/assistant.png)
+
+### Analytics
+
+Review latency, failures and token usage by model. This demo recorded two questions, one temporary provider failure and one successful answer. Costs appear as **Unpriced** because the demo has no configured rates.
+
+![Analytics dashboard showing request outcomes, latency, token consumption and model usage](docs/screenshots/analytics.png)
+
+## Tech stack
+
+| Layer | Technologies | Role |
+| --- | --- | --- |
+| Web interface | React 19, TypeScript, Vite, Tailwind CSS, Lucide React | Workspace, chat, source previews and analytics |
+| API | Python, FastAPI, Uvicorn, Pydantic | Request handling and validation |
+| Data | PostgreSQL 16, pgvector, SQLAlchemy, Psycopg, Alembic | Full-text and vector search, persistent jobs and schema migrations |
+| Document processing | Python worker, pypdf, python-docx, CSV and text parsers | Extraction, chunking and indexing |
+| AI | OpenAI Python SDK with configurable models and provider endpoint | Embeddings, answer generation and claim verification |
+| Authentication | PyJWT, Argon2 | Signed access tokens and password hashing |
+| Local runtime | Docker Compose, Nginx, Docker volumes | Service startup, reverse proxy and persistent storage |
+| Testing and CI | pytest, HTTPX, GitHub Actions | API tests, migration checks and image builds |
+| Optional AWS infrastructure | ECS, ECR, S3, RDS, CloudWatch | [Deployment plan](docs/deployment.md) for hosting, storage and monitoring |
 
 ## Project flow
 

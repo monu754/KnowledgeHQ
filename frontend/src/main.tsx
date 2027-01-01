@@ -48,7 +48,7 @@ function CitationPreview({citation}:{citation:Citation}){
 function Chat(){
  const [convos,setConvos]=useState<Conversation[]>([]),[active,setActive]=useState<string|null>(null),[messages,setMessages]=useState<Message[]>([]),[question,setQuestion]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState(''),[pending,setPending]=useState(''); const bottom=useRef<HTMLDivElement>(null);
  async function loadConvos(){try{setConvos(await api<Conversation[]>('/conversations'))}catch(e){setError(errorText(e))}}
- useEffect(()=>{loadConvos()},[]);useEffect(()=>bottom.current?.scrollIntoView({behavior:'smooth'}),[messages,pending]);
+ useEffect(()=>{loadConvos()},[]);useEffect(()=>{bottom.current?.scrollIntoView({behavior:'smooth'})},[messages,pending]);
  async function open(id:string){setBusy(true);setError('');try{const result=await api<{messages:Message[]}>(`/conversations/${id}`);setMessages(result.messages);setActive(id)}catch(e){setError(errorText(e))}finally{setBusy(false)}}
  function newChat(){setActive(null);setMessages([]);setQuestion('');setError('')}
  async function send(e:React.FormEvent){e.preventDefault();const q=question.trim();if(!q||busy)return;setQuestion('');setPending(q);setBusy(true);setError('');try{const result=await api<{conversation_id:string;message:Message}>('/chat',json('POST',{question:q,conversation_id:active}));setActive(result.conversation_id);setMessages(previous=>[...previous,{id:`local-${Date.now()}`,role:'user',content:q,citations:[],feedback:null,created_at:new Date().toISOString()},result.message]);await loadConvos()}catch(e){setError(errorText(e));setQuestion(q)}finally{setPending('');setBusy(false)}}
